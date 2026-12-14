@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.0.1">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>File Sorter v6 System Architecture Diagram</title>
+  <title>File Sorter System Architecture Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -4978,9 +4978,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>File Sorter v6 System Architecture</h1>
+        <h1>File Sorter System Architecture</h1>
       </div>
-      <p class="subtitle">Files stay on the office PC&#39;s SSD; the DGX Spark runs the web app, pipeline and local LLMs</p>
+      <p class="subtitle">A GPU server runs the web app, pipeline and vLLM model servers; operators come in through an HTTPS admin gate</p>
     </div>
 
 
@@ -4988,9 +4988,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1740 692" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">File Sorter v6 System Architecture</title>
-        <desc id="archify-diagram-description">Files stay on the office PC&#39;s SSD; the DGX Spark runs the web app, pipeline and local LLMs</desc>
+      <svg viewBox="0 0 1740 852" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">File Sorter System Architecture</title>
+        <desc id="archify-diagram-description">A GPU server runs the web app, pipeline and vLLM model servers; operators come in through an HTTPS admin gate</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -5014,105 +5014,117 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Office PC (data stays here)" x="10" y="190" width="480" height="434" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Office PC (optional: SSD stays on the PC)" x="10" y="190" width="480" height="434" rx="12" class="c-region" stroke-width="1"/>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="1" data-composition-frame-label="localhost only" x="10" y="350" width="480" height="114" rx="8" class="c-security-group" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="NVIDIA DGX Spark (compute engine)" x="530" y="30" width="1170" height="594" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="NVIDIA DGX Spark (GB10 · 128 GB unified memory)" x="530" y="30" width="1170" height="754" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
           <path data-graph-role="automatic-crossover-underlay" d="M 210 92 L 560 92" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="browser" data-edge-to="web" data-edge-label="HTTP :8060" data-edge-key="0" data-edge-id="browser-web" data-composition-points="210,92;560,92" data-composition-crossover="halo" data-composition-independent="true" d="M 210 92 L 560 92" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-edge-from="browser" data-edge-to="gate" data-edge-label="HTTPS" data-edge-key="0" data-edge-id="browser-gate" data-composition-points="210,92;560,92" data-composition-crossover="halo" data-composition-independent="true" d="M 210 92 L 560 92" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 710 92 L 800 92" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="web" data-edge-to="runner" data-edge-label="enqueue" data-edge-key="1" data-edge-id="web-runner" data-composition-points="710,92;800,92" data-composition-crossover="halo" data-composition-independent="true" d="M 710 92 L 800 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 635 124 L 635 220" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="gate" data-edge-to="web" data-edge-label="admins only" data-edge-key="1" data-edge-id="gate-web" data-composition-points="635,124;635,220" data-composition-crossover="halo" data-composition-independent="true" d="M 635 124 L 635 220" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 950 92 L 1040 92" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="runner" data-edge-to="jobs" data-edge-label="status" data-edge-key="2" data-edge-id="runner-jobs" data-composition-points="950,92;1040,92" data-composition-crossover="halo" data-composition-independent="true" d="M 950 92 L 1040 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 710 252 L 747 252 Q 755 252 755 244 L 755 100 Q 755 92 763 92 L 800 92" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="web" data-edge-to="runner" data-edge-label="enqueue" data-edge-key="2" data-edge-id="web-runner" data-composition-points="710,252;755,252;755,92;800,92" data-composition-crossover="halo" data-composition-independent="true" d="M 710 252 L 747 252 Q 755 252 755 244 L 755 100 Q 755 92 763 92 L 800 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 875 124 L 875 220" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="runner" data-edge-to="main" data-edge-label="subprocess" data-edge-key="3" data-edge-id="runner-main" data-composition-points="875,124;875,220" data-composition-crossover="halo" data-composition-independent="true" d="M 875 124 L 875 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 950 92 L 1040 92" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="runner" data-edge-to="jobs" data-edge-label="status" data-edge-key="3" data-edge-id="runner-jobs" data-composition-points="950,92;1040,92" data-composition-crossover="halo" data-composition-independent="true" d="M 950 92 L 1040 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 950 252 L 1040 252" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="main" data-edge-to="cache" data-edge-label="resume" data-edge-key="4" data-edge-id="main-cache" data-composition-points="950,252;1040,252" data-composition-crossover="halo" data-composition-independent="true" d="M 950 252 L 1040 252" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 875 124 L 875 220" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="runner" data-edge-to="main" data-edge-label="subprocess" data-edge-key="4" data-edge-id="runner-main" data-composition-points="875,124;875,220" data-composition-crossover="halo" data-composition-independent="true" d="M 875 124 L 875 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 875 284 L 875 380" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="main" data-edge-to="scan" data-edge-label="run phases" data-edge-key="5" data-edge-id="main-scan" data-composition-points="875,284;875,380" data-composition-crossover="halo" data-composition-independent="true" d="M 875 284 L 875 380" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 950 252 L 1040 252" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="main" data-edge-to="cache" data-edge-label="resume" data-edge-key="5" data-edge-id="main-cache" data-composition-points="950,252;1040,252" data-composition-crossover="halo" data-composition-independent="true" d="M 950 252 L 1040 252" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 710 403.95 L 800 403.95" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="mount" data-edge-to="scan" data-edge-label="read" data-edge-key="6" data-edge-id="mount-scan" data-composition-points="710,403.95;800,403.95" data-composition-crossover="halo" data-composition-independent="true" d="M 710 403.95 L 800 403.95" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 875 284 L 875 380" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="main" data-edge-to="scan" data-edge-label="run phases" data-edge-key="6" data-edge-id="main-scan" data-composition-points="875,284;875,380" data-composition-crossover="halo" data-composition-independent="true" d="M 875 284 L 875 380" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 950 412 L 1040 412" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="scan" data-edge-to="understand" data-edge-label="text" data-edge-key="7" data-edge-id="scan-understand" data-composition-points="950,412;1040,412" data-composition-crossover="halo" data-composition-independent="true" d="M 950 412 L 1040 412" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 710 412 L 800 412" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="mount" data-edge-to="scan" data-edge-label="read" data-edge-key="7" data-edge-id="mount-scan" data-composition-points="710,412;800,412" data-composition-crossover="halo" data-composition-independent="true" d="M 710 412 L 800 412" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1190 419 L 1280 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="understand" data-edge-to="classify" data-edge-label="summaries" data-edge-key="8" data-edge-id="understand-classify" data-composition-points="1190,419;1280,419" data-composition-crossover="halo" data-composition-independent="true" d="M 1190 419 L 1280 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 875 540 L 875 444" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="sparkssd" data-edge-to="scan" data-edge-label="read" data-edge-key="8" data-edge-id="sparkssd-scan" data-composition-points="875,540;875,444" data-composition-crossover="halo" data-composition-independent="true" d="M 875 540 L 875 444" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1430 419 L 1520 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="classify" data-edge-to="product" data-edge-label="categories" data-edge-key="9" data-edge-id="classify-product" data-composition-points="1430,419;1520,419" data-composition-crossover="halo" data-composition-independent="true" d="M 1430 419 L 1520 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 950 412 L 1040 412" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="scan" data-edge-to="understand" data-edge-label="text" data-edge-key="9" data-edge-id="scan-understand" data-composition-points="950,412;1040,412" data-composition-crossover="halo" data-composition-independent="true" d="M 950 412 L 1040 412" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1595 444 L 1595 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="product" data-edge-to="plan" data-edge-label="products" data-edge-key="10" data-edge-id="product-plan" data-composition-points="1595,444;1595,540" data-composition-crossover="halo" data-composition-independent="true" d="M 1595 444 L 1595 540" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1190 419 L 1280 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="understand" data-edge-to="classify" data-edge-label="summaries" data-edge-key="10" data-edge-id="understand-classify" data-composition-points="1190,419;1280,419" data-composition-crossover="halo" data-composition-independent="true" d="M 1190 419 L 1280 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1520 572 L 950 572" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="plan" data-edge-to="executor" data-edge-label="approved plan" data-edge-key="11" data-edge-id="plan-executor" data-composition-points="1520,572;950,572" data-composition-crossover="halo" data-composition-independent="true" d="M 1520 572 L 950 572" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1430 419 L 1520 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="classify" data-edge-to="product" data-edge-label="categories" data-edge-key="11" data-edge-id="classify-product" data-composition-points="1430,419;1520,419" data-composition-crossover="halo" data-composition-independent="true" d="M 1430 419 L 1520 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 800 572 L 763 572 Q 755 572 755 564 L 755 427 Q 755 419 747 419 L 710 419" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="executor" data-edge-to="mount" data-edge-label="copy / move" data-edge-key="12" data-edge-id="executor-mount" data-composition-points="800,572;755,572;755,419;710,419" data-composition-crossover="halo" data-composition-independent="true" d="M 800 572 L 763 572 Q 755 572 755 564 L 755 427 Q 755 419 747 419 L 710 419" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1595 444 L 1595 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product" data-edge-to="plan" data-edge-label="products" data-edge-key="12" data-edge-id="product-plan" data-composition-points="1595,444;1595,540" data-composition-crossover="halo" data-composition-independent="true" d="M 1595 444 L 1595 540" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1115 380 L 1115 316 Q 1115 308 1123 308 L 1333 308 Q 1341 308 1341 300 L 1341 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="understand" data-edge-to="ollama" data-edge-label="vision" data-edge-key="13" data-edge-id="understand-ollama" data-composition-points="1115,380;1115,308;1341,308;1341,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1115 380 L 1115 316 Q 1115 308 1123 308 L 1333 308 Q 1341 308 1341 300 L 1341 284" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1595 604 L 1595 644 Q 1595 652 1587 652 L 897 652 Q 889 652 889 660 L 889 700" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="plan" data-edge-to="executor" data-edge-label="approved plan" data-edge-key="13" data-edge-id="plan-executor" data-composition-points="1595,604;1595,652;889,652;889,700" data-composition-crossover="halo" data-composition-independent="true" d="M 1595 604 L 1595 644 Q 1595 652 1587 652 L 897 652 Q 889 652 889 660 L 889 700" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:14">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1355 380 L 1355 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="classify" data-edge-to="ollama" data-edge-label="LLM" data-edge-key="14" data-edge-id="classify-ollama" data-composition-points="1355,380;1355,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1355 380 L 1355 284" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 845.95 700 L 845.95 660 Q 845.95 652 853.95 652 L 867 652 Q 875 652 875 644 L 875 604" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="executor" data-edge-to="sparkssd" data-edge-label="copy / move" data-edge-key="14" data-edge-id="executor-sparkssd" data-composition-points="845.95,700;845.95,652;875,652;875,604" data-composition-crossover="halo" data-composition-independent="true" d="M 845.95 700 L 845.95 660 Q 845.95 652 853.95 652 L 867 652 Q 875 652 875 644 L 875 604" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1595 380 L 1595 340 Q 1595 332 1587 332 L 1377 332 Q 1369 332 1369 324 L 1369 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="product" data-edge-to="ollama" data-edge-label="LLM" data-edge-key="15" data-edge-id="product-ollama" data-composition-points="1595,380;1595,332;1369,332;1369,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1595 380 L 1595 340 Q 1595 332 1587 332 L 1377 332 Q 1369 332 1369 324 L 1369 284" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 800 732 L 643 732 Q 635 732 635 724 L 635 444" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="executor" data-edge-to="mount" data-edge-label="copy / move" data-edge-key="15" data-edge-id="executor-mount" data-composition-points="800,732;635,732;635,444" data-composition-crossover="halo" data-composition-independent="true" d="M 800 732 L 643 732 Q 635 732 635 724 L 635 444" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 635 124 L 635 380" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="web" data-edge-to="mount" data-edge-label="browse · guard" data-edge-key="16" data-edge-id="web-mount" data-composition-points="635,124;635,380" data-composition-crossover="halo" data-composition-independent="true" d="M 635 124 L 635 380" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1115 380 L 1115 316 Q 1115 308 1123 308 L 1333 308 Q 1341 308 1341 300 L 1341 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="understand" data-edge-to="idsllm" data-edge-label="text + images" data-edge-key="16" data-edge-id="understand-idsllm" data-composition-points="1115,380;1115,308;1341,308;1341,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1115 380 L 1115 316 Q 1115 308 1123 308 L 1333 308 Q 1341 308 1341 300 L 1341 284" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:17">
-          <path data-graph-role="automatic-crossover-underlay" d="M 125 284 L 125 380" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="launcher" data-edge-to="webdav" data-edge-label="starts" data-edge-key="17" data-edge-id="launcher-webdav" data-composition-points="125,284;125,380" data-composition-crossover="halo" data-composition-independent="true" d="M 125 284 L 125 380" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1355 380 L 1355 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="classify" data-edge-to="idsllm" data-edge-label="classify" data-edge-key="17" data-edge-id="classify-idsllm" data-composition-points="1355,380;1355,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1355 380 L 1355 284" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 210 252 L 242 252 Q 250 252 250 260 L 250 397 Q 250 405 258 405 L 290 405" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="launcher" data-edge-to="tunnel" data-edge-label="opens" data-edge-key="18" data-edge-id="launcher-tunnel" data-composition-points="210,252;250,252;250,405;290,405" data-composition-crossover="halo" data-composition-independent="true" d="M 210 252 L 242 252 Q 250 252 250 260 L 250 397 Q 250 405 258 405 L 290 405" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1355 444 L 1355 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="classify" data-edge-to="judge" data-edge-label="audit" data-edge-key="18" data-edge-id="classify-judge" data-composition-points="1355,444;1355,540" data-composition-crossover="halo" data-composition-independent="true" d="M 1355 444 L 1355 540" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:19">
-          <path data-graph-role="automatic-crossover-underlay" d="M 125 444 L 125 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="webdav" data-edge-to="ssd" data-edge-label="read / write" data-edge-key="19" data-edge-id="webdav-ssd" data-composition-points="125,444;125,540" data-composition-crossover="halo" data-composition-independent="true" d="M 125 444 L 125 540" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1595 380 L 1595 340 Q 1595 332 1587 332 L 1377 332 Q 1369 332 1369 324 L 1369 284" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="product" data-edge-to="idsllm" data-edge-label="LLM" data-edge-key="19" data-edge-id="product-idsllm" data-composition-points="1595,380;1595,332;1369,332;1369,284" data-composition-crossover="halo" data-composition-independent="true" d="M 1595 380 L 1595 340 Q 1595 332 1587 332 L 1377 332 Q 1369 332 1369 324 L 1369 284" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:20">
-          <path data-graph-role="automatic-crossover-underlay" d="M 210 419 L 290 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="webdav" data-edge-to="tunnel" data-edge-key="20" data-edge-id="webdav-tunnel" data-composition-points="210,419;290,419" data-composition-crossover="halo" data-composition-independent="true" d="M 210 419 L 290 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 125 284 L 125 380" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="launcher" data-edge-to="webdav" data-edge-label="starts" data-edge-key="20" data-edge-id="launcher-webdav" data-composition-points="125,284;125,380" data-composition-crossover="halo" data-composition-independent="true" d="M 125 284 L 125 380" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:21">
+          <path data-graph-role="automatic-crossover-underlay" d="M 210 252 L 242 252 Q 250 252 250 260 L 250 397 Q 250 405 258 405 L 290 405" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="launcher" data-edge-to="tunnel" data-edge-label="opens" data-edge-key="21" data-edge-id="launcher-tunnel" data-composition-points="210,252;250,252;250,405;290,405" data-composition-crossover="halo" data-composition-independent="true" d="M 210 252 L 242 252 Q 250 252 250 260 L 250 397 Q 250 405 258 405 L 290 405" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:22">
+          <path data-graph-role="automatic-crossover-underlay" d="M 125 444 L 125 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="webdav" data-edge-to="ssd" data-edge-label="read / write" data-edge-key="22" data-edge-id="webdav-ssd" data-composition-points="125,444;125,540" data-composition-crossover="halo" data-composition-independent="true" d="M 125 444 L 125 540" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:23">
+          <path data-graph-role="automatic-crossover-underlay" d="M 210 419 L 290 419" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="webdav" data-edge-to="tunnel" data-edge-key="23" data-edge-id="webdav-tunnel" data-composition-points="210,419;290,419" data-composition-crossover="halo" data-composition-independent="true" d="M 210 419 L 290 419" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:24">
           <path data-graph-role="automatic-crossover-underlay" d="M 460 412 L 560 412" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="tunnel" data-edge-to="mount" data-edge-label="WebDAV" data-edge-key="21" data-edge-id="tunnel-mount" data-composition-points="460,412;560,412" data-composition-crossover="halo" data-composition-independent="true" d="M 460 412 L 560 412" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+          <path data-edge-from="tunnel" data-edge-to="mount" data-edge-label="WebDAV" data-edge-key="24" data-edge-id="tunnel-mount" data-composition-points="460,412;560,412" data-composition-crossover="halo" data-composition-independent="true" d="M 460 412 L 560 412" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         </g>
 
         <!-- Components -->
-        <g id="node-browser" data-node-id="browser" data-node-label="Staff browser" tabindex="0" role="button" aria-label="Focus Staff browser, web/ single-page app, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="web/ single-page app" data-node-context="Architecture component">
-          <title>Staff browser · web/ single-page app · Architecture component</title>
+        <g id="node-browser" data-node-id="browser" data-node-label="Operator browser" tabindex="0" role="button" aria-label="Focus Operator browser, web single-page app, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="web single-page app" data-node-context="Architecture component">
+          <title>Operator browser · web single-page app · Architecture component</title>
           <rect x="40" y="60" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="40" y="60" width="170" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 66) scale(0.6875)">
@@ -5121,46 +5133,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="125" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Staff browser</text>
-        <text data-detail="context" x="125" y="106" class="t-muted" font-size="9" text-anchor="middle">web/ single-page app</text>
+          <text data-node-label="" data-detail-anchor="" x="125" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Operator browser</text>
+        <text data-detail="context" x="125" y="106" class="t-muted" font-size="9" text-anchor="middle">web single-page app</text>
         </g>
 
-        <g id="node-launcher" data-node-id="launcher" data-node-label="Engine launcher" tabindex="0" role="button" aria-label="Focus Engine launcher, Start_File_Sorter_Engine.bat, Office PC (data stays here)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Start_File_Sorter_Engine.bat" data-node-context="Office PC (data stays here)">
-          <title>Engine launcher · Start_File_Sorter_Engine.bat · Office PC (data stays here)</title>
+        <g id="node-gate" data-node-id="gate" data-node-label="HTTPS admin gate" tabindex="0" role="button" aria-label="Focus HTTPS admin gate, admins only, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="security" data-node-sublabel="admins only" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>HTTPS admin gate · admins only · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
+          <rect x="560" y="60" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="560" y="60" width="150" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(566 66) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="635" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">HTTPS admin gate</text>
+        <text data-detail="context" x="635" y="106" class="t-muted" font-size="9" text-anchor="middle">admins only</text>
+        </g>
+
+        <g id="node-launcher" data-node-id="launcher" data-node-label="Engine launcher" tabindex="0" role="button" aria-label="Focus Engine launcher, desktop shortcut, Office PC (optional: SSD stays on the PC)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="desktop shortcut" data-node-context="Office PC (optional: SSD stays on the PC)">
+          <title>Engine launcher · desktop shortcut · Office PC (optional: SSD stays on the PC)</title>
           <rect x="40" y="220" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="40" y="220" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 226) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="125" y="250" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Engine launcher</text>
-        <text data-detail="context" x="125" y="266" class="t-muted" font-size="9" text-anchor="middle">Start_File_Sorter_Engine.bat</text>
+        <text data-detail="context" x="125" y="266" class="t-muted" font-size="9" text-anchor="middle">desktop shortcut</text>
         </g>
 
-        <g id="node-webdav" data-node-id="webdav" data-node-label="rclone serve webdav" tabindex="0" role="button" aria-label="Focus rclone serve webdav, 127.0.0.1:18081, Office PC (data stays here) › localhost only" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="127.0.0.1:18081" data-node-context="Office PC (data stays here) › localhost only">
-          <title>rclone serve webdav · 127.0.0.1:18081 · Office PC (data stays here) › localhost only</title>
+        <g id="node-webdav" data-node-id="webdav" data-node-label="rclone serve webdav" tabindex="0" role="button" aria-label="Focus rclone serve webdav, PC localhost only, Office PC (optional: SSD stays on the PC) › localhost only" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="PC localhost only" data-node-context="Office PC (optional: SSD stays on the PC) › localhost only">
+          <title>rclone serve webdav · PC localhost only · Office PC (optional: SSD stays on the PC) › localhost only</title>
           <rect x="40" y="380" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="40" y="380" width="170" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(46 386) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="125" y="410" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">rclone serve webdav</text>
-        <text data-detail="context" x="125" y="426" class="t-muted" font-size="9" text-anchor="middle">127.0.0.1:18081</text>
+        <text data-detail="context" x="125" y="426" class="t-muted" font-size="9" text-anchor="middle">PC localhost only</text>
         </g>
 
-        <g id="node-ssd" data-node-id="ssd" data-node-label="Archive SSD" tabindex="0" role="button" aria-label="Focus Archive SSD, source + sorted output, Office PC (data stays here)" aria-pressed="false" data-node-kind="database" data-node-sublabel="source + sorted output" data-node-context="Office PC (data stays here)">
-          <title>Archive SSD · source + sorted output · Office PC (data stays here)</title>
+        <g id="node-ssd" data-node-id="ssd" data-node-label="Archive SSD on the PC" tabindex="0" role="button" aria-label="Focus Archive SSD on the PC, source + sorted output, Office PC (optional: SSD stays on the PC)" aria-pressed="false" data-node-kind="database" data-node-sublabel="source + sorted output" data-node-context="Office PC (optional: SSD stays on the PC)">
+          <title>Archive SSD on the PC · source + sorted output · Office PC (optional: SSD stays on the PC)</title>
           <rect x="40" y="540" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="40" y="540" width="170" height="64" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(46 546) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="125" y="570" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Archive SSD</text>
+          <text data-node-label="" data-detail-anchor="" x="125" y="570" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Archive SSD on the PC</text>
         <text data-detail="context" x="125" y="586" class="t-muted" font-size="9" text-anchor="middle">source + sorted output</text>
         </g>
 
-        <g id="node-tunnel" data-node-id="tunnel" data-node-label="SSH reverse tunnel" tabindex="0" role="button" aria-label="Focus SSH reverse tunnel, ssh -R · Sync key, Office PC (data stays here) › localhost only" aria-pressed="false" data-node-kind="security" data-node-sublabel="ssh -R · Sync key" data-node-context="Office PC (data stays here) › localhost only">
-          <title>SSH reverse tunnel · ssh -R · Sync key · Office PC (data stays here) › localhost only</title>
+        <g id="node-tunnel" data-node-id="tunnel" data-node-label="SSH reverse tunnel" tabindex="0" role="button" aria-label="Focus SSH reverse tunnel, ssh -R · key auth, Office PC (optional: SSD stays on the PC) › localhost only" aria-pressed="false" data-node-kind="security" data-node-sublabel="ssh -R · key auth" data-node-context="Office PC (optional: SSD stays on the PC) › localhost only">
+          <title>SSH reverse tunnel · ssh -R · key auth · Office PC (optional: SSD stays on the PC) › localhost only</title>
           <rect x="290" y="380" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="290" y="380" width="170" height="64" rx="6" class="c-security" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(296 386) scale(0.6875)">
@@ -5168,33 +5192,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="375" y="410" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SSH reverse tunnel</text>
-        <text data-detail="context" x="375" y="426" class="t-muted" font-size="9" text-anchor="middle">ssh -R · Sync key</text>
+        <text data-detail="context" x="375" y="426" class="t-muted" font-size="9" text-anchor="middle">ssh -R · key auth</text>
         </g>
 
-        <g id="node-mount" data-node-id="mount" data-node-label="rclone FUSE mount" tabindex="0" role="button" aria-label="Focus rclone FUSE mount, ~/bigproject (no sudo), NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="~/bigproject (no sudo)" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>rclone FUSE mount · ~/bigproject (no sudo) · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-mount" data-node-id="mount" data-node-label="rclone FUSE mount" tabindex="0" role="button" aria-label="Focus rclone FUSE mount, no sudo needed, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="no sudo needed" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>rclone FUSE mount · no sudo needed · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="560" y="380" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="560" y="380" width="150" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(566 386) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="635" y="410" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">rclone FUSE mount</text>
-        <text data-detail="context" x="635" y="426" class="t-muted" font-size="9" text-anchor="middle">~/bigproject (no sudo)</text>
+        <text data-detail="context" x="635" y="426" class="t-muted" font-size="9" text-anchor="middle">no sudo needed</text>
         </g>
 
-        <g id="node-web" data-node-id="web" data-node-label="Flask web app" tabindex="0" role="button" aria-label="Focus Flask web app, REST API :8060, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="REST API :8060" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Flask web app · REST API :8060 · NVIDIA DGX Spark (compute engine)</title>
-          <rect x="560" y="60" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="560" y="60" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(566 66) scale(0.6875)">
+        <g id="node-sparkssd" data-node-id="sparkssd" data-node-label="SSD on the GPU server" tabindex="0" role="button" aria-label="Focus SSD on the GPU server, plugged in directly, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="database" data-node-sublabel="plugged in directly" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>SSD on the GPU server · plugged in directly · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
+          <rect x="800" y="540" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="800" y="540" width="150" height="64" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(806 546) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="875" y="570" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SSD on the GPU server</text>
+        <text data-detail="context" x="875" y="586" class="t-muted" font-size="9" text-anchor="middle">plugged in directly</text>
+        </g>
+
+        <g id="node-web" data-node-id="web" data-node-label="Web app" tabindex="0" role="button" aria-label="Focus Web app, systemd · localhost only, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="systemd · localhost only" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Web app · systemd · localhost only · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
+          <rect x="560" y="220" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="560" y="220" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(566 226) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="635" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Flask web app</text>
-        <text data-detail="context" x="635" y="106" class="t-muted" font-size="9" text-anchor="middle">REST API :8060</text>
+          <text data-node-label="" data-detail-anchor="" x="635" y="250" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Web app</text>
+        <text data-detail="context" x="635" y="266" class="t-muted" font-size="9" text-anchor="middle">systemd · localhost only</text>
         </g>
 
-        <g id="node-runner" data-node-id="runner" data-node-label="Job queue + runner" tabindex="0" role="button" aria-label="Focus Job queue + runner, 1 worker · subprocess, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="1 worker · subprocess" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Job queue + runner · 1 worker · subprocess · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-runner" data-node-id="runner" data-node-label="Job queue + runner" tabindex="0" role="button" aria-label="Focus Job queue + runner, 1 worker · subprocess, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="1 worker · subprocess" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Job queue + runner · 1 worker · subprocess · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="800" y="60" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="800" y="60" width="150" height="64" rx="6" class="c-messagebus" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(806 66) scale(0.6875)">
@@ -5207,8 +5243,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="875" y="106" class="t-muted" font-size="9" text-anchor="middle">1 worker · subprocess</text>
         </g>
 
-        <g id="node-jobs" data-node-id="jobs" data-node-label="Job store" tabindex="0" role="button" aria-label="Focus Job store, web_jobs/&lt;id&gt;, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="database" data-node-sublabel="web_jobs/&lt;id&gt;" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Job store · web_jobs/&lt;id&gt; · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-jobs" data-node-id="jobs" data-node-label="Job store" tabindex="0" role="button" aria-label="Focus Job store, one folder per job, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="database" data-node-sublabel="one folder per job" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Job store · one folder per job · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1040" y="60" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1040" y="60" width="150" height="64" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1046 66) scale(0.6875)">
@@ -5216,11 +5252,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="1115" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Job store</text>
-        <text data-detail="context" x="1115" y="106" class="t-muted" font-size="9" text-anchor="middle">web_jobs/&lt;id&gt;</text>
+        <text data-detail="context" x="1115" y="106" class="t-muted" font-size="9" text-anchor="middle">one folder per job</text>
         </g>
 
-        <g id="node-main" data-node-id="main" data-node-label="Pipeline orchestrator" tabindex="0" role="button" aria-label="Focus Pipeline orchestrator, main.py, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="main.py" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Pipeline orchestrator · main.py · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-main" data-node-id="main" data-node-label="Pipeline orchestrator" tabindex="0" role="button" aria-label="Focus Pipeline orchestrator, main.py, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="main.py" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Pipeline orchestrator · main.py · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="800" y="220" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="800" y="220" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(806 226) scale(0.6875)">
@@ -5230,8 +5266,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="875" y="266" class="t-muted" font-size="9" text-anchor="middle">main.py</text>
         </g>
 
-        <g id="node-cache" data-node-id="cache" data-node-label="Phase caches" tabindex="0" role="button" aria-label="Focus Phase caches, cache/&lt;path hash&gt;, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="database" data-node-sublabel="cache/&lt;path hash&gt;" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Phase caches · cache/&lt;path hash&gt; · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-cache" data-node-id="cache" data-node-label="Phase caches" tabindex="0" role="button" aria-label="Focus Phase caches, per-folder cache, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="database" data-node-sublabel="per-folder cache" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Phase caches · per-folder cache · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1040" y="220" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1040" y="220" width="150" height="64" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1046 226) scale(0.6875)">
@@ -5239,22 +5275,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="1115" y="250" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Phase caches</text>
-        <text data-detail="context" x="1115" y="266" class="t-muted" font-size="9" text-anchor="middle">cache/&lt;path hash&gt;</text>
+        <text data-detail="context" x="1115" y="266" class="t-muted" font-size="9" text-anchor="middle">per-folder cache</text>
         </g>
 
-        <g id="node-ollama" data-node-id="ollama" data-node-label="Ollama (local GPU)" tabindex="0" role="button" aria-label="Focus Ollama (local GPU), Qwen 35B · 9B · VL 8B, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Qwen 35B · 9B · VL 8B" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Ollama (local GPU) · Qwen 35B · 9B · VL 8B · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-idsllm" data-node-id="idsllm" data-node-label="Main vLLM server" tabindex="0" role="button" aria-label="Focus Main vLLM server, Qwen3.6-35B-A3B NVFP4, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Qwen3.6-35B-A3B NVFP4" data-node-tag="killed first on OOM" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Main vLLM server · Qwen3.6-35B-A3B NVFP4 · NVIDIA DGX Spark (GB10 · 128 GB unified memory) · killed first on OOM</title>
           <rect x="1280" y="220" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1280" y="220" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1286 226) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1355" y="250" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Ollama (local GPU)</text>
-        <text data-detail="context" x="1355" y="266" class="t-muted" font-size="9" text-anchor="middle">Qwen 35B · 9B · VL 8B</text>
+          <text data-node-label="" data-detail-anchor="" x="1355" y="250" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Main vLLM server</text>
+        <text data-detail="context" x="1355" y="266" class="t-muted" font-size="9" text-anchor="middle">Qwen3.6-35B-A3B NVFP4</text>
+        <text data-detail="fine" x="1355" y="276" class="t-backend" font-size="7" text-anchor="middle">killed first on OOM</text>
         </g>
 
-        <g id="node-scan" data-node-id="scan" data-node-label="Scan + Extract" tabindex="0" role="button" aria-label="Focus Scan + Extract, scanner · extractor, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="scanner · extractor" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Scan + Extract · scanner · extractor · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-judge" data-node-id="judge" data-node-label="Shared vLLM server" tabindex="0" role="button" aria-label="Focus Shared vLLM server, Qwen2.5-14B · judge, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="external" data-node-sublabel="Qwen2.5-14B · judge" data-node-tag="max 2 in flight" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Shared vLLM server · Qwen2.5-14B · judge · NVIDIA DGX Spark (GB10 · 128 GB unified memory) · max 2 in flight</title>
+          <rect x="1280" y="540" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="1280" y="540" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1286 546) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1355" y="570" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Shared vLLM server</text>
+        <text data-detail="context" x="1355" y="586" class="t-muted" font-size="9" text-anchor="middle">Qwen2.5-14B · judge</text>
+        <text data-detail="fine" x="1355" y="596" class="t-external" font-size="7" text-anchor="middle">max 2 in flight</text>
+        </g>
+
+        <g id="node-scan" data-node-id="scan" data-node-label="Scan + Extract" tabindex="0" role="button" aria-label="Focus Scan + Extract, scanner · extractor, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="scanner · extractor" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Scan + Extract · scanner · extractor · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="800" y="380" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="800" y="380" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(806 386) scale(0.6875)">
@@ -5264,19 +5314,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="875" y="426" class="t-muted" font-size="9" text-anchor="middle">scanner · extractor</text>
         </g>
 
-        <g id="node-understand" data-node-id="understand" data-node-label="Understand" tabindex="0" role="button" aria-label="Focus Understand, local OCR + vision, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="local OCR + vision" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Understand · local OCR + vision · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-understand" data-node-id="understand" data-node-label="Understand" tabindex="0" role="button" aria-label="Focus Understand, local OCR · summaries · vision, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="local OCR · summaries · vision" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Understand · local OCR · summaries · vision · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1040" y="380" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1040" y="380" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1046 386) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="1115" y="410" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Understand</text>
-        <text data-detail="context" x="1115" y="426" class="t-muted" font-size="9" text-anchor="middle">local OCR + vision</text>
+        <text data-detail="context" x="1115" y="426" class="t-muted" font-size="7.8" text-anchor="middle">local OCR · summaries · vision</text>
         </g>
 
-        <g id="node-classify" data-node-id="classify" data-node-label="Categorize + Audit" tabindex="0" role="button" aria-label="Focus Categorize + Audit, taxonomy · blind judge, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="taxonomy · blind judge" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Categorize + Audit · taxonomy · blind judge · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-classify" data-node-id="classify" data-node-label="Categorize + Audit" tabindex="0" role="button" aria-label="Focus Categorize + Audit, taxonomy · blind judge, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="taxonomy · blind judge" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Categorize + Audit · taxonomy · blind judge · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1280" y="380" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1280" y="380" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1286 386) scale(0.6875)">
@@ -5286,8 +5336,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="1355" y="426" class="t-muted" font-size="9" text-anchor="middle">taxonomy · blind judge</text>
         </g>
 
-        <g id="node-product" data-node-id="product" data-node-label="Product sorting" tabindex="0" role="button" aria-label="Focus Product sorting, 5-10 hints · EN + JA, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="5-10 hints · EN + JA" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Product sorting · 5-10 hints · EN + JA · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-product" data-node-id="product" data-node-label="Product sorting" tabindex="0" role="button" aria-label="Focus Product sorting, 5-10 hints · EN + JA, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="5-10 hints · EN + JA" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Product sorting · 5-10 hints · EN + JA · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1520" y="380" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1520" y="380" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1526 386) scale(0.6875)">
@@ -5297,8 +5347,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="1595" y="426" class="t-muted" font-size="9" text-anchor="middle">5-10 hints · EN + JA</text>
         </g>
 
-        <g id="node-plan" data-node-id="plan" data-node-label="Move plan" tabindex="0" role="button" aria-label="Focus Move plan, planner · review, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="planner · review" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Move plan · planner · review · NVIDIA DGX Spark (compute engine)</title>
+        <g id="node-plan" data-node-id="plan" data-node-label="Move plan" tabindex="0" role="button" aria-label="Focus Move plan, planner · review, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="planner · review" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Move plan · planner · review · NVIDIA DGX Spark (GB10 · 128 GB unified memory)</title>
           <rect x="1520" y="540" width="150" height="64" rx="6" class="c-mask"/>
           <rect x="1520" y="540" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1526 546) scale(0.6875)">
@@ -5308,110 +5358,122 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="1595" y="586" class="t-muted" font-size="9" text-anchor="middle">planner · review</text>
         </g>
 
-        <g id="node-executor" data-node-id="executor" data-node-label="Executor" tabindex="0" role="button" aria-label="Focus Executor, copy / move / undo, NVIDIA DGX Spark (compute engine)" aria-pressed="false" data-node-kind="security" data-node-sublabel="copy / move / undo" data-node-tag="storage guard" data-node-context="NVIDIA DGX Spark (compute engine)">
-          <title>Executor · copy / move / undo · NVIDIA DGX Spark (compute engine) · storage guard</title>
-          <rect x="800" y="540" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="800" y="540" width="150" height="64" rx="6" class="c-security" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(806 546) scale(0.6875)">
+        <g id="node-executor" data-node-id="executor" data-node-label="Executor" tabindex="0" role="button" aria-label="Focus Executor, crash-safe copy / move / undo, NVIDIA DGX Spark (GB10 · 128 GB unified memory)" aria-pressed="false" data-node-kind="security" data-node-sublabel="crash-safe copy / move / undo" data-node-tag="storage guard" data-node-context="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <title>Executor · crash-safe copy / move / undo · NVIDIA DGX Spark (GB10 · 128 GB unified memory) · storage guard</title>
+          <rect x="800" y="700" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="800" y="700" width="150" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(806 706) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="875" y="570" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Executor</text>
-        <text data-detail="context" x="875" y="586" class="t-muted" font-size="9" text-anchor="middle">copy / move / undo</text>
-        <text data-detail="fine" x="875" y="596" class="t-security" font-size="7" text-anchor="middle">storage guard</text>
+          <text data-node-label="" data-detail-anchor="" x="875" y="730" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Executor</text>
+        <text data-detail="context" x="875" y="746" class="t-muted" font-size="8.1" text-anchor="middle">crash-safe copy / move / undo</text>
+        <text data-detail="fine" x="875" y="756" class="t-security" font-size="7" text-anchor="middle">storage guard</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="browser" data-edge-to="web" data-edge-label="HTTP :8060" data-edge-key="0" data-edge-id="browser-web">
-          <rect x="356" y="72" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="385" y="82" class="t-edge-emphasis" font-size="8" text-anchor="middle">HTTP :8060</text>
+        <g data-detail="context" data-edge-from="browser" data-edge-to="gate" data-edge-label="HTTPS" data-edge-key="0" data-edge-id="browser-gate">
+          <rect x="368" y="72" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="385" y="82" class="t-edge-emphasis" font-size="8" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="web" data-edge-to="runner" data-edge-label="enqueue" data-edge-key="1" data-edge-id="web-runner">
-          <rect x="733.2" y="72" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="755" y="82" class="t-edge-default" font-size="8" text-anchor="middle">enqueue</text>
+        <g data-detail="context" data-edge-from="gate" data-edge-to="web" data-edge-label="admins only" data-edge-key="1" data-edge-id="gate-web">
+          <rect x="566.2" y="165" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="597.6" y="175" class="t-edge-security" font-size="8" text-anchor="middle">admins only</text>
         </g>
-        <g data-detail="context" data-edge-from="runner" data-edge-to="jobs" data-edge-label="status" data-edge-key="2" data-edge-id="runner-jobs">
+        <g data-detail="context" data-edge-from="web" data-edge-to="runner" data-edge-label="enqueue" data-edge-key="2" data-edge-id="web-runner">
+          <rect x="733.2" y="152" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="755" y="162" class="t-edge-default" font-size="8" text-anchor="middle">enqueue</text>
+        </g>
+        <g data-detail="context" data-edge-from="runner" data-edge-to="jobs" data-edge-label="status" data-edge-key="3" data-edge-id="runner-jobs">
           <rect x="975.6" y="72" width="38.8" height="14" rx="3" class="c-mask"/>
           <text x="995" y="82" class="t-edge-default" font-size="8" text-anchor="middle">status</text>
         </g>
-        <g data-detail="context" data-edge-from="runner" data-edge-to="main" data-edge-label="subprocess" data-edge-key="3" data-edge-id="runner-main">
+        <g data-detail="context" data-edge-from="runner" data-edge-to="main" data-edge-label="subprocess" data-edge-key="4" data-edge-id="runner-main">
           <rect x="811" y="165" width="58" height="14" rx="3" class="c-mask"/>
           <text x="840" y="175" class="t-edge-default" font-size="8" text-anchor="middle">subprocess</text>
         </g>
-        <g data-detail="context" data-edge-from="main" data-edge-to="cache" data-edge-label="resume" data-edge-key="4" data-edge-id="main-cache">
+        <g data-detail="context" data-edge-from="main" data-edge-to="cache" data-edge-label="resume" data-edge-key="5" data-edge-id="main-cache">
           <rect x="975.6" y="232" width="38.8" height="14" rx="3" class="c-mask"/>
           <text x="995" y="242" class="t-edge-dashed" font-size="8" text-anchor="middle">resume</text>
         </g>
-        <g data-detail="context" data-edge-from="main" data-edge-to="scan" data-edge-label="run phases" data-edge-key="5" data-edge-id="main-scan">
+        <g data-detail="context" data-edge-from="main" data-edge-to="scan" data-edge-label="run phases" data-edge-key="6" data-edge-id="main-scan">
           <rect x="811" y="325" width="58" height="14" rx="3" class="c-mask"/>
           <text x="840" y="335" class="t-edge-default" font-size="8" text-anchor="middle">run phases</text>
         </g>
-        <g data-detail="context" data-edge-from="mount" data-edge-to="scan" data-edge-label="read" data-edge-key="6" data-edge-id="mount-scan">
-          <rect x="740" y="383.95" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="755" y="393.95" class="t-edge-default" font-size="8" text-anchor="middle">read</text>
+        <g data-detail="context" data-edge-from="mount" data-edge-to="scan" data-edge-label="read" data-edge-key="7" data-edge-id="mount-scan">
+          <rect x="740" y="392" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="755" y="402" class="t-edge-default" font-size="8" text-anchor="middle">read</text>
         </g>
-        <g data-detail="context" data-edge-from="scan" data-edge-to="understand" data-edge-label="text" data-edge-key="7" data-edge-id="scan-understand">
+        <g data-detail="context" data-edge-from="sparkssd" data-edge-to="scan" data-edge-label="read" data-edge-key="8" data-edge-id="sparkssd-scan">
+          <rect x="860" y="520" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="875" y="530" class="t-edge-default" font-size="8" text-anchor="middle">read</text>
+        </g>
+        <g data-detail="context" data-edge-from="scan" data-edge-to="understand" data-edge-label="text" data-edge-key="9" data-edge-id="scan-understand">
           <rect x="980" y="392" width="30" height="14" rx="3" class="c-mask"/>
           <text x="995" y="402" class="t-edge-default" font-size="8" text-anchor="middle">text</text>
         </g>
-        <g data-detail="context" data-edge-from="understand" data-edge-to="classify" data-edge-label="summaries" data-edge-key="8" data-edge-id="understand-classify">
+        <g data-detail="context" data-edge-from="understand" data-edge-to="classify" data-edge-label="summaries" data-edge-key="10" data-edge-id="understand-classify">
           <rect x="1208.4" y="399" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
           <text x="1235" y="409" class="t-edge-default" font-size="8" text-anchor="middle">summaries</text>
         </g>
-        <g data-detail="context" data-edge-from="classify" data-edge-to="product" data-edge-label="categories" data-edge-key="9" data-edge-id="classify-product">
+        <g data-detail="context" data-edge-from="classify" data-edge-to="product" data-edge-label="categories" data-edge-key="11" data-edge-id="classify-product">
           <rect x="1446" y="399" width="58" height="14" rx="3" class="c-mask"/>
           <text x="1475" y="409" class="t-edge-default" font-size="8" text-anchor="middle">categories</text>
         </g>
-        <g data-detail="context" data-edge-from="product" data-edge-to="plan" data-edge-label="products" data-edge-key="10" data-edge-id="product-plan">
+        <g data-detail="context" data-edge-from="product" data-edge-to="plan" data-edge-label="products" data-edge-key="12" data-edge-id="product-plan">
           <rect x="1540.6" y="485" width="48.4" height="14" rx="3" class="c-mask"/>
           <text x="1564.8" y="495" class="t-edge-default" font-size="8" text-anchor="middle">products</text>
         </g>
-        <g data-detail="context" data-edge-from="plan" data-edge-to="executor" data-edge-label="approved plan" data-edge-key="11" data-edge-id="plan-executor">
-          <rect x="1198.8" y="552" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="1235" y="562" class="t-edge-emphasis" font-size="8" text-anchor="middle">approved plan</text>
+        <g data-detail="context" data-edge-from="plan" data-edge-to="executor" data-edge-label="approved plan" data-edge-key="13" data-edge-id="plan-executor">
+          <rect x="1205.8" y="632" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="1242" y="642" class="t-edge-emphasis" font-size="8" text-anchor="middle">approved plan</text>
         </g>
-        <g data-detail="context" data-edge-from="executor" data-edge-to="mount" data-edge-label="copy / move" data-edge-key="12" data-edge-id="executor-mount">
-          <rect x="723.6" y="475.5" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="755" y="485.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">copy / move</text>
+        <g data-detail="context" data-edge-from="executor" data-edge-to="sparkssd" data-edge-label="copy / move" data-edge-key="14" data-edge-id="executor-sparkssd">
+          <rect x="829.075" y="632" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="860.475" y="642" class="t-edge-emphasis" font-size="8" text-anchor="middle">copy / move</text>
         </g>
-        <g data-detail="context" data-edge-from="understand" data-edge-to="ollama" data-edge-label="vision" data-edge-key="13" data-edge-id="understand-ollama">
-          <rect x="1208.6" y="288" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="1228" y="298" class="t-edge-dashed" font-size="8" text-anchor="middle">vision</text>
+        <g data-detail="context" data-edge-from="executor" data-edge-to="mount" data-edge-label="copy / move" data-edge-key="15" data-edge-id="executor-mount">
+          <rect x="603.6" y="568" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="635" y="578" class="t-edge-default" font-size="8" text-anchor="middle">copy / move</text>
         </g>
-        <g data-detail="context" data-edge-from="classify" data-edge-to="ollama" data-edge-label="LLM" data-edge-key="14" data-edge-id="classify-ollama">
-          <rect x="1340" y="360" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="1355" y="370" class="t-edge-default" font-size="8" text-anchor="middle">LLM</text>
+        <g data-detail="context" data-edge-from="understand" data-edge-to="idsllm" data-edge-label="text + images" data-edge-key="16" data-edge-id="understand-idsllm">
+          <rect x="1191.8" y="288" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="1228" y="298" class="t-edge-default" font-size="8" text-anchor="middle">text + images</text>
         </g>
-        <g data-detail="context" data-edge-from="product" data-edge-to="ollama" data-edge-label="LLM" data-edge-key="15" data-edge-id="product-ollama">
+        <g data-detail="context" data-edge-from="classify" data-edge-to="idsllm" data-edge-label="classify" data-edge-key="17" data-edge-id="classify-idsllm">
+          <rect x="1330.8" y="360" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="1355" y="370" class="t-edge-default" font-size="8" text-anchor="middle">classify</text>
+        </g>
+        <g data-detail="context" data-edge-from="classify" data-edge-to="judge" data-edge-label="audit" data-edge-key="18" data-edge-id="classify-judge">
+          <rect x="1315" y="485" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="1332" y="495" class="t-edge-dashed" font-size="8" text-anchor="middle">audit</text>
+        </g>
+        <g data-detail="context" data-edge-from="product" data-edge-to="idsllm" data-edge-label="LLM" data-edge-key="19" data-edge-id="product-idsllm">
           <rect x="1467" y="312" width="30" height="14" rx="3" class="c-mask"/>
           <text x="1482" y="322" class="t-edge-default" font-size="8" text-anchor="middle">LLM</text>
         </g>
-        <g data-detail="context" data-edge-from="web" data-edge-to="mount" data-edge-label="browse · guard" data-edge-key="16" data-edge-id="web-mount">
-          <rect x="551.8" y="245" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="590.4" y="255" class="t-edge-security" font-size="8" text-anchor="middle">browse · guard</text>
-        </g>
-        <g data-detail="context" data-edge-from="launcher" data-edge-to="webdav" data-edge-label="starts" data-edge-key="17" data-edge-id="launcher-webdav">
+        <g data-detail="context" data-edge-from="launcher" data-edge-to="webdav" data-edge-label="starts" data-edge-key="20" data-edge-id="launcher-webdav">
           <rect x="80.19999999999999" y="325" width="38.8" height="14" rx="3" class="c-mask"/>
           <text x="99.6" y="335" class="t-edge-default" font-size="8" text-anchor="middle">starts</text>
         </g>
-        <g data-detail="context" data-edge-from="launcher" data-edge-to="tunnel" data-edge-label="opens" data-edge-key="18" data-edge-id="launcher-tunnel">
+        <g data-detail="context" data-edge-from="launcher" data-edge-to="tunnel" data-edge-label="opens" data-edge-key="21" data-edge-id="launcher-tunnel">
           <rect x="233" y="308.5" width="34" height="14" rx="3" class="c-mask"/>
           <text x="250" y="318.5" class="t-edge-default" font-size="8" text-anchor="middle">opens</text>
         </g>
-        <g data-detail="context" data-edge-from="webdav" data-edge-to="ssd" data-edge-label="read / write" data-edge-key="19" data-edge-id="webdav-ssd">
+        <g data-detail="context" data-edge-from="webdav" data-edge-to="ssd" data-edge-label="read / write" data-edge-key="22" data-edge-id="webdav-ssd">
           <rect x="51.400000000000006" y="485" width="67.6" height="14" rx="3" class="c-mask"/>
           <text x="85.2" y="495" class="t-edge-default" font-size="8" text-anchor="middle">read / write</text>
         </g>
 
-        <g data-detail="context" data-edge-from="tunnel" data-edge-to="mount" data-edge-label="WebDAV" data-edge-key="21" data-edge-id="tunnel-mount">
+        <g data-detail="context" data-edge-from="tunnel" data-edge-to="mount" data-edge-label="WebDAV" data-edge-key="24" data-edge-id="tunnel-mount">
           <rect x="490.6" y="392" width="38.8" height="14" rx="3" class="c-mask"/>
           <text x="510" y="402" class="t-edge-security" font-size="8" text-anchor="middle">WebDAV</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Office PC (data stays here)">
-          <rect data-graph-role="structural-frame-label-mask" x="14" y="197" width="191.85808071612902" height="19" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="18" y="212.2258074516129" class="t-cloud" font-size="11.225807451612903" font-weight="600">Office PC (data stays here)</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Office PC (optional: SSD stays on the PC)">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="197" width="286.1548633096774" height="19" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="212.2258074516129" class="t-cloud" font-size="11.225807451612903" font-weight="600">Office PC (optional: SSD stays on the PC)</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="security-group" data-composition-frame-label="localhost only">
@@ -5419,37 +5481,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-boundary-label="" x="18" y="372.2258074516129" class="t-security" font-size="11.225807451612903" font-weight="600">localhost only</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="NVIDIA DGX Spark (compute engine)">
-          <rect data-graph-role="structural-frame-label-mask" x="534" y="37" width="232.27098754193548" height="19" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="538" y="52.2258074516129" class="t-cloud" font-size="11.225807451612903" font-weight="600">NVIDIA DGX Spark (compute engine)</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="NVIDIA DGX Spark (GB10 · 128 GB unified memory)">
+          <rect data-graph-role="structural-frame-label-mask" x="534" y="37" width="326.56777013548384" height="19" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="538" y="52.2258074516129" class="t-cloud" font-size="11.225807451612903" font-weight="600">NVIDIA DGX Spark (GB10 · 128 GB unified memory)</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="656" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="676" data-legend-width="83">
-            <rect x="40" y="667" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="676" class="t-muted" font-size="10" font-weight="500">Frontend</text>
+          <text x="40" y="816" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="836" data-legend-width="83">
+            <rect x="40" y="827" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="836" class="t-muted" font-size="10" font-weight="500">Frontend</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="145" data-legend-baseline="676" data-legend-width="78">
-            <rect x="145" y="667" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="167" y="676" class="t-muted" font-size="10" font-weight="500">Backend</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="145" data-legend-baseline="836" data-legend-width="78">
+            <rect x="145" y="827" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="167" y="836" class="t-muted" font-size="10" font-weight="500">Backend</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Database" data-legend-x="245" data-legend-baseline="676" data-legend-width="83">
-            <rect x="245" y="667" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="267" y="676" class="t-muted" font-size="10" font-weight="500">Database</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Database" data-legend-x="245" data-legend-baseline="836" data-legend-width="83">
+            <rect x="245" y="827" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="267" y="836" class="t-muted" font-size="10" font-weight="500">Database</text>
           </g>
-          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="350" data-legend-baseline="676" data-legend-width="68">
-            <rect x="350" y="667" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
-            <text x="372" y="676" class="t-muted" font-size="10" font-weight="500">Cloud</text>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="350" data-legend-baseline="836" data-legend-width="68">
+            <rect x="350" y="827" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="372" y="836" class="t-muted" font-size="10" font-weight="500">Cloud</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="440" data-legend-baseline="676" data-legend-width="83">
-            <rect x="440" y="667" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="462" y="676" class="t-muted" font-size="10" font-weight="500">Security</text>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="440" data-legend-baseline="836" data-legend-width="83">
+            <rect x="440" y="827" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="462" y="836" class="t-muted" font-size="10" font-weight="500">Security</text>
           </g>
-          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Message bus" data-legend-x="545" data-legend-baseline="676" data-legend-width="98">
-            <rect x="545" y="667" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
-            <text x="567" y="676" class="t-muted" font-size="10" font-weight="500">Message bus</text>
+          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="Message bus" data-legend-x="545" data-legend-baseline="836" data-legend-width="98">
+            <rect x="545" y="827" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
+            <text x="567" y="836" class="t-muted" font-size="10" font-weight="500">Message bus</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External" data-legend-x="665" data-legend-baseline="836" data-legend-width="83">
+            <rect x="665" y="827" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="687" y="836" class="t-muted" font-size="10" font-weight="500">External</text>
           </g>
         </g>
       </svg>
@@ -5631,24 +5697,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>Storage stays on the PC</h3>
+          <h3>Storage</h3>
         </div>
         <ul>
-          <li>The SSD is served over WebDAV on the PC&#39;s localhost only</li>
-          <li>An SSH reverse tunnel carries it to the Spark</li>
-          <li>The Spark mounts it with user-space rclone; no SMB, no data copy</li>
+          <li>Archive SSD plugged into the GPU server, or served from the PC over localhost WebDAV + SSH tunnel</li>
+          <li>No SMB and no data copies; sorted output goes back to the same SSD</li>
+          <li>Executor writes under a temporary name and renames when complete</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>Compute on the Spark</h3>
+          <h3>AI on vLLM</h3>
         </div>
         <ul>
-          <li>Flask app queues jobs and runs main.py as a subprocess</li>
-          <li>Resumable phases with per-archive caches</li>
-          <li>Qwen models via local Ollama; nothing leaves the building</li>
+          <li>One 35B mixture-of-experts model classifies, summarizes and reads images</li>
+          <li>A different model (Qwen2.5-14B) is the blind accuracy judge</li>
+          <li>The main model server starts only with 35 GB free and is the first to go if memory runs out</li>
         </ul>
       </div>
 
@@ -5660,7 +5726,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>Nothing moves until a person approves the plan</li>
           <li>Copy by default; moves are logged and can be undone</li>
-          <li>Executor stops if the SSD mount disappears</li>
+          <li>Executor stops if the SSD disappears; it never writes to the GPU server&#39;s system disk</li>
         </ul>
       </div>
     </div>

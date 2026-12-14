@@ -16,7 +16,7 @@ Sorting that by hand takes months. Keyword rules break on the first misspelling.
 
 ## What File Sorter does
 
-- 📖 **Reads each file:** text from PDFs and Office files, local OCR for scanned documents, and a vision model for drawings and photos.
+- 📖 **Reads each file:** text from PDFs and Office files, local OCR for scanned documents, and the same AI model looks at drawings and photos.
 - 🗂️ **Finds the document types in your archive:** specifications, drawings, manuals, reports… The categories come from the data, not from a fixed list.
 - 🏷️ **Sorts by product:** you give it 5–10 example products, and it learns what a "product" means in *this* archive.
 - ✅ **Checks its own accuracy:** an independent AI re-checks a random sample of files and reports how often it agrees.
@@ -44,7 +44,7 @@ Sorted/
 
 Staff sort archives from a **web browser**, not the command line:
 
-1. **Open it:** one desktop icon connects the PC to the GPU server and opens the app. No password, no IP address, nothing to type.
+1. **Open it:** the app runs on the GPU server all the time and starts by itself after a reboot. Admins open it in the browser through an HTTPS sign-in gate. When the archive stays on a PC, one desktop icon connects that PC to the server and opens the app, with no IP address to type.
 2. **New job:** paste the path of the archive folder (in Explorer: right-click → *Copy as path*) and it is checked at once. Tick any **confidential sub-folders**, and give 5–10 example products (English + Japanese names), or let the AI suggest them. Then paste the destination folder, or pick an automatic one: same drive, another SSD, the PC, or OneDrive.
 3. **Run it phase by phase:** every phase has its own **Run / Run again / Redo / Results** buttons, and a *suggested next step* bar always shows the obvious next click.
 4. **Review:** check and edit the document categories and product list the AI proposes.
@@ -62,8 +62,8 @@ One **EN | 日本語** switch in the top bar changes the whole app: every page, 
 A live dashboard shows the GPU server itself:
 
 - GPU load, temperature, power, unified memory and CPU, with 1 h / 6 h / 24 h charts.
-- **Which AI model is working right now**, which are loaded in memory (and when they free it), and which are installed.
-- A **Test** button per model that proves it loads and answers, and measures its speed.
+- **Which AI model server is up and working right now**, and how much memory each one holds.
+- A **Test** button per model that proves it answers, and measures its speed.
 - Other AI services sharing the server, with a warning when they leave too little memory.
 - An activity log (who did what, when), quality and accuracy per job, and the raw logs.
 
@@ -73,11 +73,12 @@ A live dashboard shows the GPU server itself:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.png">
-  <img alt="File Sorter system architecture: the office PC serves the archive SSD over a localhost WebDAV server and an SSH reverse tunnel; the DGX Spark mounts it and runs the web app, job runner, pipeline phases, executor and local Ollama models" src="docs/architecture/architecture.png">
+  <img alt="File Sorter system architecture: operators reach the web app on the DGX Spark through an HTTPS admin gate; the archive SSD is either plugged into the Spark or served from the office PC over a localhost WebDAV server and an SSH reverse tunnel; the Spark runs the web app, job runner, pipeline phases, executor and the vLLM model servers" src="docs/architecture/architecture.png">
 </picture>
 
-- **Office PC:** the archive SSD never leaves it. A desktop icon finds the GPU server by name (so a changed IP address doesn't matter), serves the drives over WebDAV on the PC's own localhost, opens an encrypted SSH reverse tunnel, and reconnects by itself if the link drops.
-- **DGX Spark:** mounts that folder (no admin rights, no file copies) and runs everything else: the web app, the job queue, every pipeline phase, the file executor and the AI models.
+- **DGX Spark:** runs everything: the web app (a system service that starts on boot), the job queue, every pipeline phase, the file executor and the AI model servers. Only admins can reach it, through an HTTPS gate.
+- **Archive SSD, option 1:** plugged straight into the Spark. This is the fastest way.
+- **Archive SSD, option 2:** stays on the office PC. A desktop icon finds the GPU server by name (so a changed IP address doesn't matter), serves the drives over WebDAV on the PC's own localhost, opens an encrypted SSH reverse tunnel, and reconnects by itself if the link drops. The Spark mounts that folder with no admin rights and no file copies.
 - **Results** are written back to the same SSD, next to the original archive.
 
 An interactive version (zoom, search, light/dark) is in [`docs/architecture/architecture.html`](docs/architecture/architecture.html): download it and open it in a browser.
@@ -113,21 +114,23 @@ Every archive holds a different product family, so nothing about the domain is h
 
 | Layer | Technology |
 |---|---|
-| AI inference | Ollama on an NVIDIA DGX Spark (GB10, 128 GB unified memory) |
-| Models | Qwen 3.6 35B (categories and products), Qwen 3.5 9B (summaries and audit), Qwen3-VL 8B (vision) |
+| AI inference | vLLM model servers on an NVIDIA DGX Spark (GB10, 128 GB unified memory), with Hugging Face models |
+| Models | Qwen3.6-35B-A3B in NVFP4 (one mixture-of-experts model for categories, products, summaries and images), Qwen2.5-14B (independent accuracy audit) |
 | OCR | RapidOCR PP-OCRv5 (Japanese, Chinese, English), CPU |
 | Parsing | PyMuPDF, python-docx, python-pptx, openpyxl |
 | Backend | Python 3, Flask, subprocess job runner |
 | Frontend | Plain HTML/CSS/JS: no build step, English/Japanese switch, light and dark mode, mobile-friendly |
-| Monitoring | nvidia-smi, Ollama API and /proc sampled every 10 s, with charts in the browser |
-| Storage link | rclone (WebDAV) over an SSH reverse tunnel: the files stay on the office PC |
+| Monitoring | nvidia-smi, the vLLM servers' API and /proc sampled every 10 s, with charts in the browser |
+| Storage link | SSD plugged into the GPU server, or rclone (WebDAV) over an SSH reverse tunnel when the files stay on the office PC |
+| Operations | systemd services with autostart, an HTTPS admin gate, and a memory guard so the AI server starts only when there is room |
 
 ## Safety by design
 
 - **Plan first, act later:** nothing moves until a human approves the plan.
 - **Copy by default:** originals stay untouched; a **move** writes a log and can be undone.
 - **No overwrites:** an existing file at the destination is skipped, never replaced.
-- **Storage guard:** if the link to the archive drops, the engine stops rather than writing anywhere else.
+- **Crash-safe copies:** each file is written under a temporary name and renamed only when it is complete, so a power cut never leaves a half-written file.
+- **Storage guard:** if the archive drive disappears, the engine stops rather than writing anywhere else, and it never writes to the server's own system disk.
 - **Sensitive files flagged:** files that look like pricing, contracts or personal data are listed for review; their contents are never modified.
 - **Junk is moved aside, never deleted.**
 - **Windows long paths** (over 260 characters) are supported.
